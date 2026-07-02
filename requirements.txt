@@ -1,0 +1,36 @@
+# Cognitive Talent Matrix — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+# --- Web framework ---
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.27.0,<1.0.0
+
+# Required by FastAPI for multipart form-data / UploadFile support
+# (used by the POST /rank-candidates/upload endpoint)
+python-multipart>=0.0.9,<1.0.0
+
+# --- Metrics ---
+# Used by the /metrics endpoint to expose Prometheus-format counters/histograms
+prometheus-client>=0.20.0,<1.0.0
+
+# --- Data manipulation ---
+pandas>=2.0.0,<3.0.0
+numpy>=1.24.0,<3.0.0
+
+# --- Excel writer engine used by pandas.DataFrame.to_excel ---
+openpyxl>=3.1.0,<4.0.0
+
+# --- PyTorch + sentence-transformers (semantic engine) ---
+# CPU-only torch is fine for this workload. If you have a CUDA GPU, install
+# the GPU build of torch separately per https://pytorch.org/get-started/locally/
+torch>=2.0.0,<3.0.0
+sentence-transformers>=2.5.0,<4.0.0
+
+# --- Schema validation ---
+pydantic>=2.0.0,<3.0.0
+
+# --- Test dependencies (Iter 7) ---
+# Install with:  pip install -r requirements.txt
+# Run tests with:  pytest tests/ -v
+pytest>=7.4.0,<9.0.0
+httpx>=0.27.0,<1.0.0   # required by FastAPI TestClient for async app testing
